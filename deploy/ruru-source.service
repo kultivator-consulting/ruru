@@ -37,7 +37,11 @@ ProtectKernelTunables=true
 ProtectControlGroups=true
 RestrictNamespaces=true
 RestrictRealtime=true
+# A class name is resolved against /proc/devices once, when the unit starts. If videodev
+# isn't loaded yet (camera unplugged at boot), it matches nothing and every later open fails
+# with EPERM until a restart. 81 is V4L's fixed char major, so allow it by number as well.
 DeviceAllow=char-video4linux rw
+DeviceAllow=char-81 rw
 
 [Install]
 WantedBy=multi-user.target
